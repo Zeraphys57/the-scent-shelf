@@ -1,0 +1,242 @@
+{
+ "aventus": {
+  "lebar": {
+   "lebar": 2560,
+   "tinggi": 1440,
+   "alas": 0.8,
+   "putar": {
+    "kotak": [
+     630,
+     285,
+     992,
+     1132
+    ],
+    "langkah": 3,
+    "gerak": 1.5,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      62,
+      71
+     ],
+     "skala": 4
+    }
+   }
+  },
+  "tegak": {
+   "lebar": 1290,
+   "tinggi": 2796,
+   "alas": 0.6,
+   "putar": {
+    "kotak": [
+     0,
+     591,
+     1036,
+     1404
+    ],
+    "langkah": 3,
+    "gerak": 3,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      65,
+      88
+     ],
+     "skala": 4
+    }
+   }
+  }
+ },
+ "symphony": {
+  "lebar": {
+   "lebar": 2560,
+   "tinggi": 1440,
+   "alas": 0.8,
+   "putar": {
+    "kotak": [
+     1054,
+     307,
+     452,
+     1133
+    ],
+    "langkah": 3,
+    "gerak": 1.5,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      29,
+      71
+     ],
+     "skala": 4
+    }
+   }
+  },
+  "tegak": {
+   "lebar": 1290,
+   "tinggi": 2796,
+   "alas": 0.6,
+   "putar": {
+    "kotak": [
+     330,
+     603,
+     606,
+     2193
+    ],
+    "langkah": 3,
+    "gerak": 3,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      38,
+      138
+     ],
+     "skala": 4
+    }
+   }
+  }
+ },
+ "angels-share": {
+  "lebar": {
+   "lebar": 2560,
+   "tinggi": 1440,
+   "alas": 0.8,
+   "putar": {
+    "kotak": [
+     978,
+     433,
+     602,
+     1007
+    ],
+    "langkah": 3,
+    "gerak": 1.5,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      38,
+      63
+     ],
+     "skala": 4
+    }
+   }
+  },
+  "tegak": {
+   "lebar": 1290,
+   "tinggi": 2796,
+   "alas": 0.6,
+   "putar": {
+    "kotak": [
+     280,
+     801,
+     734,
+     1480
+    ],
+    "langkah": 3,
+    "gerak": 3,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      46,
+      93
+     ],
+     "skala": 4
+    }
+   }
+  }
+ },
+ "paradigme": {
+  "lebar": {
+   "lebar": 2560,
+   "tinggi": 1440,
+   "alas": 0.8,
+   "putar": {
+    "kotak": [
+     1026,
+     303,
+     574,
+     1088
+    ],
+    "langkah": 3,
+    "gerak": 1.5,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      36,
+      68
+     ],
+     "skala": 4
+    }
+   }
+  },
+  "tegak": {
+   "lebar": 1290,
+   "tinggi": 2796,
+   "alas": 0.6,
+   "putar": {
+    "kotak": [
+     310,
+     591,
+     684,
+     2205
+    ],
+    "langkah": 3,
+    "gerak": 1.5,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      43,
+      138
+     ],
+     "skala": 4
+    }
+   }
+  }
+ },
+ "amour-celeste": {
+  "lebar": {
+   "lebar": 2560,
+   "tinggi": 1440,
+   "alas": 0.8,
+   "putar": {
+    "kotak": [
+     744,
+     279,
+     1108,
+     1161
+    ],
+    "langkah": 3,
+    "gerak": 1.5,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      70,
+      73
+     ],
+     "skala": 4
+    }
+   }
+  },
+  "tegak": {
+   "lebar": 1290,
+   "tinggi": 2796,
+   "alas": 0.6,
+   "putar": {
+    "kotak": [
+     0,
+     577,
+     1290,
+     2020
+    ],
+    "langkah": 3,
+    "gerak": 3,
+    "alir": {
+     "kolom": 16,
+     "petak": [
+      81,
+      127
+     ],
+     "skala": 4
+    }
+   }
+  }
+ }
+}
