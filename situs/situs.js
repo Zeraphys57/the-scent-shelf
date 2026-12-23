@@ -24,8 +24,8 @@ for (const el of $$('[data-pesan]')) {
 const panggung = $('.panggung'), layar = $('.layar');
 const dunia = $$('.dunia').map((el) => ({
   el, slug: el.dataset.slug, foto: $('.dunia__foto', el), teks: $('.dunia__teks', el), pegangan: $('.putar', el),
-  // Tulisannya berganti per kelompok: merek, nama, aroma, pesanan, ajakan memutar.
-  tulisan: [...$$('.judul > span', el), $('.dunia__info', el), $('.dunia__pesan', el), $('.sisi', el)].map((e) => ({ el: e, kotak: null })), sudut: 0, laju: 0, tuju: 0, gulir: 0, luncur: null, tampak: 0,
+  // Tulisannya berganti per kelompok: merek, nama, aroma, pesanan.
+  tulisan: [...$$('.judul > span', el), $('.dunia__info', el), $('.dunia__pesan', el)].map((e) => ({ el: e, kotak: null })), sudut: 0, laju: 0, tuju: 0, gulir: 0, luncur: null, tampak: 0,
 }));
 const tegak = matchMedia('(max-aspect-ratio: 4/5)');
 let botol = null, letakBotol = null, format = '', W = 0, H = 0, bingkai = 0, dipegang = null, terakhir = 0, sibuk = -1e4;
@@ -36,7 +36,8 @@ const minta = () => { bingkai ||= requestAnimationFrame(gambar); };
 // Guliran hanya menentukan tujuannya. Pergantiannya sendiri mengejar tujuan itu dengan lajunya sendiri, jadi roda tetikus yang
 // melompat 100 piksel sama mulusnya dengan jari, dan berhenti di tengah selalu diselesaikan ke salah satu dunia.
 // dasar: dunia yang tampil. atas: dunia yang datang, atau -1. maju: 0 hanya dasar, 1 hanya atas.
-let dasar = -1, atas = -1, maju = 0, lajuMaju = 0, jangkar = null, luar = false, sejakGanti = 0, pakaiKabut = false;
+const gulir = { jangkar: null }, akhir = dunia.length - 1;
+let dasar = -1, atas = -1, maju = 0, lajuMaju = 0, luar = false, sejakGanti = 0, pakaiKabut = false;
 let waktuTulisan = [], tengahBotol = 0.5;
 // kabut: kanvas WebGL dari botol.js. tirai: gambar terakhirnya, yang menutup sebentar selagi halaman melukis dunia barunya.
 let kabut = null, waktuTirai = 0;
@@ -44,30 +45,30 @@ const tirai = document.createElement('canvas'), xTirai = tirai.getContext('2d');
 tirai.className = 'tirai nyala';
 layar.prepend(tirai);
 // Lapisan tembus pandang yang pertama membuat kartu grafis menyusun shader 30 ms: sekarang, selagi memuat, bukan saat tulisannya
-// memudar di tengah pergantian. Isinya nyaris bening.
+// memudar di tengah pergantian. Isinya nyaris bening. Bayangan di bawah tulisan punya shader sendiri, 80 ms: ikut dihangatkan.
 xTirai.fillStyle = 'rgb(0 0 0 / 0.004)';
 xTirai.fillRect(0, 0, 300, 150);
+layar.classList.add('hangat');
 waktuTirai = setTimeout(() => tirai.classList.remove('nyala'), 300);
+setTimeout(() => layar.classList.remove('hangat'), 300);
 
-// Di mana guliran berada: 0..4, dengan jeda di tiap dunia.
+// Di mana guliran berada: 0..4 dunianya, 5 koleksinya, dengan jeda di tiap angka bulat.
 function letak() {
-  const langkah = (panggung.offsetHeight - layar.offsetHeight) / (dunia.length - 1);
-  const t = batas((scrollY - panggung.offsetTop) / langkah, 0, dunia.length - 1), i = Math.min(Math.floor(t), dunia.length - 2);
+  const t = batas((scrollY - panggung.offsetTop) / langkahGulir, 0, dunia.length), i = Math.min(Math.floor(t), akhir);
   return i + batas((t - i - 0.225) / 0.55, 0, 1);
 }
-// Sama, tetapi berhenti di tengah berarti pergi ke dunia yang terdekat. Sesudah itu guliran dihitung
+// Berhenti di tengah berarti pergi ke angka bulat yang terdekat. Sesudah itu guliran dihitung
 // dari tempat berhentinya (jangkar), supaya gerakan berikutnya tidak membuatnya melompat balik.
-function tujuan(kini) {
-  const g = letak();
+function arahkan(g, kini, simpan) {
   let m = g;
-  if (jangkar) {
-    const { dari, ke } = jangkar, arah = Math.sign(dari - ke), ujung = ke + arah;
-    if ((g - ke) * arah <= 0 || (g - ujung) * arah >= 0) jangkar = null;
+  if (simpan.jangkar) {
+    const { dari, ke } = simpan.jangkar, arah = Math.sign(dari - ke), ujung = ke + arah;
+    if ((g - ke) * arah <= 0 || (g - ujung) * arah >= 0) simpan.jangkar = null;
     else m = (g - dari) * arah <= 0 ? ke : ke + arah * (g - dari) / (ujung - dari);
   }
   if (m % 1 && kini - sibuk > 200) {
-    jangkar = { dari: g, ke: batas(Math.round(m), Math.floor(g), Math.ceil(g)) };
-    m = jangkar.ke;
+    simpan.jangkar = { dari: g, ke: batas(Math.round(m), Math.floor(g), Math.ceil(g)) };
+    m = simpan.jangkar.ke;
   }
   return m;
 }
@@ -109,15 +110,16 @@ function susunDunia() {
     if (i === atas) d.foto.style.visibility = 'hidden'; else d.foto.style.visibility = '';
   });
   layar.classList.toggle('ganti', atas >= 0);
+  panggung.dataset.aktif = dunia[dasar].slug;
   tulis();
 }
 // Pegas teredam kritis: mulai dan berhenti tanpa sentakan, dan tidak pernah kelewatan.
-function kejar(ke, dt) {
-  const kuat = jangkar ? 7 : 13, selisih = maju - ke, c = lajuMaju + kuat * selisih, sisa = Math.exp(-kuat * dt), awal = maju, paling = 1.5 * dt;
-  maju = ke + (selisih + c * dt) * sisa;
-  lajuMaju = (lajuMaju - kuat * c * dt) * sisa;
-  if (Math.abs(maju - awal) > paling) { lajuMaju = Math.sign(maju - awal) * 1.5; maju = awal + lajuMaju * dt; }
-  maju = batas(maju, 0, 1);
+function pegas(x, laju, ke, simpan, dt) {
+  const kuat = simpan.jangkar ? 7 : 13, selisih = x - ke, c = laju + kuat * selisih, sisa = Math.exp(-kuat * dt), awal = x;
+  x = ke + (selisih + c * dt) * sisa;
+  laju = (laju - kuat * c * dt) * sisa;
+  if (Math.abs(x - awal) > 1.5 * dt) { laju = Math.sign(x - awal) * 1.5; x = awal + laju * dt; }
+  return [batas(x, 0, 1), laju];
 }
 
 // Tulisan lama pergi sebelum kabut mencapainya, dan tulisan baru datang sesudah kabutnya lewat dan botol barunya terlihat.
@@ -144,7 +146,7 @@ function tulis() {
     if (atas < 0 || !d.tampil) return void el.removeAttribute('style');
     const { pergi, datang } = waktuTulisan[n], ada = i === dasar ? 1 - lembut(maju, pergi - 0.15, pergi) : lembut(maju, datang, datang + 0.18);
     // Terdorong menjauhi semprotannya, lalu yang baru menyusul dari arah botol.
-    const jauh = tenang.matches ? 0 : (i === dasar ? 1 - ada : ada - 1) * (tegak.matches ? 10 : 26), sumbu = tegak.matches ? [0, n ? 1 : -1] : n === 0 || n === 2 ? [-1, 0] : n === 4 ? [0, 1] : [1, 0];
+    const jauh = tenang.matches ? 0 : (i === dasar ? 1 - ada : ada - 1) * (tegak.matches ? 10 : 26), sumbu = tegak.matches ? [0, n ? 1 : -1] : n === 0 || n === 2 ? [-1, 0] : [1, 0];
     el.style.setProperty('--ada', ada.toFixed(3));
     // Di piksel layar yang utuh: di pecahannya kartu grafis butuh shader lain lagi.
     const utuh = (x) => `${Math.round(x * jauh * devicePixelRatio) / devicePixelRatio}px`;
@@ -154,33 +156,104 @@ function tulis() {
   });
 }
 
+/* ---------- panggung menjadi kolom koleksi ---------- */
+// Sesudah dunia terakhir, bingkai panggungnya menyempit: di layar lebar menjadi kolom kiri koleksi, di HP menjadi bagian atasnya.
+// Botolnya tetap botol yang sama dan tetap bisa diputar; panel parfumnya terbuka di sisanya. buka: 0 panggung penuh, 1 koleksi.
+const BINGKAI = 0.57; // sama dengan --bingkai di gaya.css
+const koleksi = $('.koleksi'), isi = $('.koleksi__isi'), kolomFilm = $('.koleksi__film'), parfumAwal = $('.tahan--awal .parfum'), parfumAkhir = $('.tahan--akhir .parfum');
+const ruang = $('.ruang'), terbatas = $('.terbatas');
+let buka = 0, lajuBuka = 0, langkahGulir = 1, alasBotol = 0.8;
+const bulat = (x) => `${Math.round(x * devicePixelRatio) / devicePixelRatio}px`; // piksel layar yang utuh: tetap tajam, dan tanpa shader tambahan
+function sempitkan() {
+  const e = lembut(buka, 0, 1), sisa = tenang.matches ? 0 : 1 - e, pindah = tenang.matches ? +(buka >= 0.5) : e;
+  layar.style.setProperty('--geser', tegak.matches ? `0 ${bulat(-pindah * Math.max(0, (alasBotol + 0.025 - BINGKAI) * H))}` : `${bulat(-pindah * W * 7 / 24)} 0`);
+  layar.style.setProperty('--sisa', (1 - lembut(buka, 0, 0.3)).toFixed(3));
+  layar.classList.toggle('menyempit', buka > 0);
+  layar.classList.toggle('tutup', buka >= 0.3);
+  if (tenang.matches) { // tanpa gerakan: panggungnya meredup, pindah selagi gelap, lalu panelnya muncul
+    for (const d of dunia) d.foto.style.filter = buka % 1 ? `brightness(${Math.abs(1 - 2 * buka).toFixed(3)})` : '';
+  }
+  parfumAwal.style.opacity = tegak.matches && tenang.matches ? lembut(buka, 0.5, 1).toFixed(3) : '';
+  // Sampai ke bawah layar yang paling tinggi: bilah alamat HP bisa menyusut.
+  parfumAwal.style.translate = tegak.matches ? `0 calc(${bulat(sisa * (1 - BINGKAI) * H)} + ${sisa.toFixed(4)} * 100 * (var(--lvh) - var(--svh)))` : '';
+  // Isinya menyusul panelnya, makin ke bawah makin lambat.
+  [...parfumAwal.children].forEach((el, i) => { el.style.translate = tegak.matches || !sisa ? '' : `${bulat(sisa * W * 0.045 * (i + 1))} 0`; });
+  geserIsi();
+}
+// Kolom kanannya dibuka oleh panggung di awal koleksi, dan ditutup lagi ke samping di akhirnya. Di HP ia bukan kolom.
+function geserIsi() {
+  const diam = tenang.matches || tegak.matches;
+  isi.style.translate = diam ? '' : `${bulat((1 - lembut(buka, 0, 1) + lembut(pintu.q, 0, 1)) * W * 7 / 12)} 0`;
+  isi.style.opacity = tenang.matches && !tegak.matches ? (lembut(buka, 0.5, 1) * (1 - pintu.q)).toFixed(3) : '';
+  koleksi.classList.toggle('bening', tenang.matches && (buka < 0.5 || (!tegak.matches && pintu.q > 0.5)));
+}
+
+/* ---------- koleksi membuka seperti tirai ke edisi terbatas ---------- */
+const pintu = { q: 1, laju: 0, jangkar: null, bingkai: 0, t: 0, y: -1e9, tampak: -1 };
+function gambarPintu(kini) {
+  pintu.bingkai = 0;
+  if (!W) return;
+  const g = tegak.matches ? 1 : batas(((scrollY - ruang.offsetTop) / langkahGulir - 0.2) / 0.6, 0, 1), m = arahkan(g, kini, pintu);
+  const jeda = (kini - pintu.t) / 1000, dt = jeda > 0.1 ? 0.016 : jeda;
+  if (tegak.matches || Math.abs(scrollY - pintu.y) > 1.5 * H) { pintu.q = m; pintu.laju = 0; } // datang lewat tautan: langsung
+  else [pintu.q, pintu.laju] = pegas(pintu.q, pintu.laju, m, pintu, dt);
+  if (Math.abs(pintu.q - m) < 0.0015) pintu.q = m;
+  const lama = pintu.tampak;
+  pintu.t = kini; pintu.y = scrollY; pintu.tampak = pintu.q;
+  if (pintu.q !== m || m % 1) mintaPintu();
+  if (pintu.q === lama) return;
+  const e = lembut(pintu.q, 0, 1), geser = tenang.matches || tegak.matches ? 0 : e;
+  kolomFilm.style.translate = `${bulat(-geser * W * 5 / 12)} 0`;
+  kolomFilm.style.opacity = tenang.matches && !tegak.matches ? (1 - pintu.q).toFixed(3) : '';
+  terbatas.style.setProperty('--tutup', pintu.q.toFixed(4));
+  geserIsi();
+}
+const mintaPintu = () => { pintu.bingkai ||= requestAnimationFrame(gambarPintu); };
+
 function gambar(kini) {
   bingkai = 0;
   if (!W) return; // belum diukur; ukur() memanggil ini lagi
-  if (scrollY >= panggung.offsetTop + panggung.offsetHeight) { luar = true; return; } // panggungnya sudah lewat
+  const lewat = scrollY >= panggung.offsetTop + panggung.offsetHeight - H; // panggungnya sudah tertutup koleksi
+  layar.classList.toggle('lewat', lewat);
+  if (lewat) {
+    luar = true;
+    if (buka !== 1) { buka = 1; lajuBuka = 0; sempitkan(); }
+    return;
+  }
   const jeda = (kini - terakhir) / 1000, dt = jeda > 0.1 ? 0.016 : Math.min(jeda, 0.05);
   terakhir = kini;
-  const m = tujuan(kini);
+  const tuju = arahkan(letak(), kini, gulir), m = Math.min(tuju, akhir);
   // Baru dibuka, atau datang dari luar panggung lewat tautan: langsung dunia yang diminta, tanpa pergantian.
-  if (dasar < 0 || ((luar || (atas < 0 && document.readyState !== 'complete')) && Math.abs(m - dasar) >= 1)) { atas = -1; selesaiGanti(Math.round(m)); }
+  const beda = luar ? atas >= 0 || dasar !== Math.round(m) || buka !== Math.round(tuju - m) : atas < 0 && document.readyState !== 'complete' && Math.abs(tuju - dasar - buka) >= 1;
+  if (dasar < 0 || beda) { atas = -1; selesaiGanti(Math.round(m)); buka = Math.round(tuju - m); lajuBuka = 0; sempitkan(); }
+  if (luar) pilihFilm();
   luar = false;
-  if (atas < 0 && Math.abs(m - dasar) > 1e-3) mulaiGanti(Math.abs(m - dasar) <= 1 ? dasar + Math.sign(m - dasar) : Math.round(m), kini);
+  if (atas < 0 && (buka < 0.3 || m === akhir) && Math.abs(m - dasar) > 1e-3) mulaiGanti(Math.abs(m - dasar) <= 1 ? dasar + Math.sign(m - dasar) : Math.round(m), kini);
   if (atas >= 0) {
     // Kabut menunggu fotonya sebentar; kalau tetap belum ada, dunianya dipudarkan biasa.
     const bisa = !tenang.matches && !!botol?.kabutBisa(), siap = bisa && botol.kabutSiap(atas);
     if (siap && maju === 0) pakaiKabut = true;
     const jauh = Math.abs(atas - dasar) > 1, ke = jauh ? +(Math.abs(m - atas) < Math.abs(m - dasar)) : batas((m - dasar) / (atas - dasar), 0, 1);
-    kejar(bisa && !pakaiKabut && kini - sejakGanti < 500 ? 0 : ke, dt);
+    [maju, lajuMaju] = pegas(maju, lajuMaju, bisa && !pakaiKabut && kini - sejakGanti < 500 ? 0 : ke, gulir, dt);
     if (pakaiKabut && !siap) { pakaiKabut = false; selesaiGanti(maju > tengahBotol ? atas : dasar); } // WebGL dicabut, atau layarnya berubah ukuran
     else if (ke === 1 && maju > 0.9985) selesaiGanti(atas);
     else if (ke === 0 && maju < 0.0015 && (kini - sejakGanti > 60)) selesaiGanti(dasar);
     else tulis();
   }
-  const arah = Math.sign(atas - dasar), berganti = atas >= 0;
+  // Panggungnya baru menyempit setelah dunia terakhir tampil, kecuali koleksinya sudah digulir melewatinya.
+  const keBuka = (atas < 0 ? dasar === akhir : atas === akhir && maju > 0.5) || scrollY > panggung.offsetTop + (dunia.length + 0.1) * langkahGulir ? tuju - m : 0;
+  if (buka !== keBuka) {
+    [buka, lajuBuka] = pegas(buka, lajuBuka, keBuka, gulir, dt);
+    // Digulir lebih cepat dari gerakannya: panelnya sudah harus terbuka sebelum parfum kedua masuk layar.
+    buka = Math.max(buka, batas((scrollY - panggung.offsetTop - dunia.length * langkahGulir) / (0.3 * H), 0, 1));
+    if (Math.abs(buka - keBuka) < 0.0015 && !(keBuka % 1)) { buka = keBuka; lajuBuka = 0; }
+    sempitkan();
+  }
+  const arah = Math.sign(atas - dasar), berganti = atas >= 0, menyempit = buka !== keBuka || !!(tuju % 1);
   if (berganti && !pakaiKabut) { dunia[atas].foto.style.visibility = ''; dunia[atas].foto.style.opacity = lembut(maju, 0.1, 0.9).toFixed(3); }
-  if (!botol) { if (berganti || m % 1) minta(); return; }
+  if (!botol) { if (berganti || menyempit) minta(); return; }
 
-  let lagi = berganti || !!(m % 1);
+  let lagi = berganti || menyempit;
   dunia.forEach((d, i) => {
     const ditahan = dipegang?.d === d;
     if (ditahan && kini - dipegang.t > 60) d.laju = 0; // jarinya diam
@@ -196,7 +269,7 @@ function gambar(kini) {
     if (!d.tampil) return;
     // Saat tidak ada yang bergerak, botolnya berhenti tepat di satu gambar.
     const n = botol.langkah(i), henti = Math.round(d.tampak / n) * n;
-    let diam = !berganti && !ditahan && !d.luncur && !(i === 0 && mulaiPembuka && !pembukaSelesai) && kini - sibuk > 120;
+    let diam = !berganti && !menyempit && !ditahan && !d.luncur && !(i === 0 && mulaiPembuka && !pembukaSelesai) && kini - sibuk > 120;
     if (diam && Math.abs(henti - d.tampak) > 1e-4) { luncur(d, 0); diam = !d.luncur; }
     if (diam) d.tampak = henti;
     const laju = ditahan ? d.laju : dt ? (d.tampak - lama) / dt : 0;
@@ -263,15 +336,17 @@ function ukur() {
     const k = b.el.getBoundingClientRect();
     b.kotak = { kiri: k.left, kanan: k.right, atas: k.top - puncak, bawah: k.bottom - puncak };
   }
-  // Di layar tegak, alas botol berdiri tepat di atas blok teks bawah.
-  const alas = tegak.matches ? (Math.min(...dunia.map((d) => $('.sisi', d.el).getBoundingClientRect().top)) - puncak - 14) / H : 0.8;
+  langkahGulir = $('#symphony').offsetTop;
+  document.documentElement.style.setProperty('--awal', `${tegak.matches ? 0 : Math.max(0, parfumAwal.offsetHeight - H)}px`);
+  // Di layar tegak, alas botol berdiri di atas blok teks bawah.
+  alasBotol = tegak.matches ? (Math.min(...dunia.map((d) => d.tulisan[1].kotak.atas)) - 51.5) / H : 0.8;
   layar.classList.remove('ukur');
   if (letakBotol) {
     // Foto menutup layar seperti object-fit: cover; potongan botolnya ditaruh dengan hitungan yang sama.
     const geserX = [], geserY = [], skala = [];
     for (const [i, d] of dunia.entries()) {
       const k = letakBotol[d.slug][format], s = Math.max(W / k.lebar, H / k.tinggi), lebih = k.tinggi * s - H;
-      const y = batas(k.alas * k.tinggi * s - alas * H, 0, Math.max(lebih, 0));
+      const y = batas(k.alas * k.tinggi * s - alasBotol * H, 0, Math.max(lebih, 0));
       d.skala = s; d.geserY = y;
       skala[i] = s; geserX[i] = (k.lebar * s - W) / 2; geserY[i] = y;
       d.foto.style.setProperty('--potong', lebih < 1 ? '50%' : `${(y / lebih) * 100}%`);
@@ -279,7 +354,10 @@ function ukur() {
     botol?.ukur(format, Math.min(devicePixelRatio, 3), geserX, geserY, skala, W, H);
   }
   if (atas >= 0) hitungWaktu();
-  minta();
+  parfumAkhir.style.setProperty('--lebih', `${H - parfumAkhir.offsetHeight}px`);
+  sempitkan();
+  pintu.y = -1e9; pintu.tampak = -1;
+  minta(); mintaPintu();
 }
 
 function pasangPutar() {
@@ -308,7 +386,6 @@ function pasangPutar() {
     dipegang.d.laju = dipegang.d.laju * 0.6 + (beda / dt) * 1000 * 0.4;
     dipegang.x = e.clientX; dipegang.t = e.timeStamp;
     botol.diputar(dunia.indexOf(dipegang.d));
-    akar.classList.add('sudah-diputar');
     minta();
   });
   const lepas = (e) => {
@@ -341,7 +418,6 @@ function pasangPutar() {
       akhiriPembuka();
       luncur(d, d.laju, arah);
       botol.diputar(i);
-      akar.classList.add('sudah-diputar');
       minta();
     });
   }
@@ -363,9 +439,11 @@ async function mulaiPutar() {
 
 addEventListener('scroll', () => {
   sibuk = performance.now();
-  minta();
+  minta(); mintaPintu();
 }, { passive: true });
-new ResizeObserver(ukur).observe(layar);
+const pantau = new ResizeObserver(ukur);
+pantau.observe(layar);
+pantau.observe(parfumAwal); pantau.observe(parfumAkhir); // hurufnya bisa datang belakangan dan mengubah tingginya
 addEventListener('load', () => { for (const d of dunia) $('img', d.foto).loading = 'eager'; }); // foto dunia lain siap sebelum digulir
 minta();
 mulaiPutar().catch((e) => { botol = null; console.error('Botol tidak bisa diputar, foto tetap tampil:', e); });
@@ -377,23 +455,43 @@ const masuk = new IntersectionObserver((es) => {
 for (const el of $$('[data-muncul]')) masuk.observe(el);
 
 /* ---------- koleksi: film mengikuti parfum yang sedang dibaca ---------- */
-const film = Object.fromEntries($$('.koleksi__film video').map((v) => [v.dataset.slug, v]));
+const film = Object.fromEntries($$('.koleksi video').map((v) => [v.dataset.slug, v]));
 // Di layar lebar film bertumpuk di satu kolom yang diam; di layar kecil tiap film duduk di atas teksnya.
-const kecil = matchMedia('(max-width: 48rem)');
-const susunFilm = () => { for (const el of $$('.parfum')) (kecil.matches ? el : $('.koleksi__film')).prepend(film[el.dataset.slug]); };
-kecil.addEventListener('change', () => { susunFilm(); setel(); });
+// Parfum pertama tidak punya film: kolomnya panggung itu sendiri.
+const susunFilm = () => { for (const [slug, v] of Object.entries(film)) (tegak.matches ? $(`.parfum[data-slug='${slug}']`) : kolomFilm).prepend(v); };
+tegak.addEventListener('change', () => { susunFilm(); setel(); });
 susunFilm();
-let aktif = film.aventus, terlihat = false;
+// Membuat pengurai video menahan kartu grafis: film berikutnya disiapkan selagi orang berhenti menggulir, sejak dunia terakhir di panggung.
+let jedaFilm;
+const siapkanFilm = () => {
+  if (dipegang || bingkai || performance.now() - terakhir < 500) { jedaFilm = setTimeout(siapkanFilm, 250); return; } // botol atau kabutnya masih bergerak
+  const v = film[daftar[dibaca + 1]?.dataset.slug];
+  if (v && koleksi.getBoundingClientRect().top < H && !tenang.matches && !navigator.connection?.saveData) v.preload = 'auto';
+};
+addEventListener('scroll', () => { clearTimeout(jedaFilm); jedaFilm = setTimeout(siapkanFilm, 500); }, { passive: true });
+let aktif, terlihat = false;
 const setel = () => { for (const v of Object.values(film)) v === aktif && terlihat && !tenang.matches ? v.play().catch(() => {}) : v.pause(); };
-const pengamat = new IntersectionObserver(() => {
-  const lewat = $$('.parfum').filter((el) => el.getBoundingClientRect().top < innerHeight * 0.46);
-  aktif = film[(lewat.pop() ?? $('.parfum')).dataset.slug];
+const daftar = $$('.parfum');
+let dibaca = -1;
+function pilihFilm() {
+  const n = Math.max(0, daftar.filter((el) => el.getBoundingClientRect().top < innerHeight * 0.46).length - 1);
+  if (n === dibaca) return;
+  // Melompat lewat tautan: film dan warna yang lama jangan memudar di atas yang baru.
+  koleksi.classList.toggle('langsung', Math.abs(n - dibaca) > 1);
+  dibaca = n;
+  koleksi.dataset.aktif = daftar[n].dataset.slug;
+  aktif = film[koleksi.dataset.aktif];
   for (const v of Object.values(film)) v.classList.toggle('nyala', v === aktif);
   setel();
-}, { rootMargin: '-45% 0px -54% 0px' });
-for (const el of $$('.parfum')) pengamat.observe(el);
-// Di parfum terakhir, koleksinya sudah menyentuh tepi bawah layar: menyiapkan film saat itu menahan kartu grafis 25 ms di tengah kabutnya.
-new IntersectionObserver((es) => { terlihat = es[es.length - 1].isIntersecting; setel(); }, { rootMargin: '0px 0px -10% 0px' }).observe($('.koleksi'));
+}
+const pengamat = new IntersectionObserver(pilihFilm, { rootMargin: '-45% 0px -54% 0px' });
+for (const el of daftar) pengamat.observe(el);
+new IntersectionObserver((es) => { terlihat = es[es.length - 1].isIntersecting; setel(); }).observe(koleksi);
+// Tombol yang masih di balik panel atau tirainya: kalau difokus dengan papan tik, gulir ke tempat ia terlihat.
+const tampilkan = (el, belum, ke) => el.addEventListener('focusin', (e) => { if (belum()) { scrollTo(0, ke()); e.target.scrollIntoView({ block: 'nearest' }); } });
+tampilkan(parfumAwal, () => buka < 0.5, () => $('#collection').offsetTop);
+tampilkan(parfumAkhir, () => !tegak.matches && pintu.q > 0.5, () => ruang.offsetTop);
+tampilkan(terbatas, () => !tegak.matches && pintu.q < 0.5, () => ruang.offsetTop + langkahGulir);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setel(); }); // sepulang dari WhatsApp, HP membiarkan film berhenti
 
 removeEventListener('error', tanpaSkrip); // sudah berjalan sampai akhir: kesalahan kecil sesudah ini tidak mematikan tata letaknya

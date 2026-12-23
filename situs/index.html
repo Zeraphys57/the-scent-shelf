@@ -37,6 +37,7 @@ addEventListener('error', tanpaSkrip);
   <span class="titik" id="angels-share" style="--i:2"></span>
   <span class="titik" id="paradigme" style="--i:3"></span>
   <span class="titik" id="amour-celeste" style="--i:4"></span>
+  <span class="titik" id="collection" style="--i:5"></span>
 
   <div class="layar">
     <header class="kepala">
@@ -56,12 +57,11 @@ addEventListener('error', tanpaSkrip);
       <div class="dunia__teks">
         <h1 class="judul judul--buka"><span><span class="baris"><span>Turn it</span></span> <span class="baris"><span>first,</span></span></span> <span><span class="baris"><span>then</span></span> <span class="baris"><span>choose</span></span></span></h1>
         <div class="putar" data-nama="Creed Aventus"></div>
-        <p class="sisi">Drag to turn</p>
         <div class="dunia__info">
           <p>See all five bottles from every side before you order. First up, Creed Aventus, 100&nbsp;ml.</p>
         </div>
         <div class="dunia__pesan">
-          <p class="harga"><span data-harga="aventus"></span> <small>example price</small></p>
+          <p class="harga"><span data-harga="aventus"></span></p>
           <a class="tombol" data-pesan="Creed Aventus 100 ml" href="https://wa.me/">Order Aventus</a>
         </div>
       </div>
@@ -75,12 +75,11 @@ addEventListener('error', tanpaSkrip);
       <div class="dunia__teks">
         <h2 class="judul"><span>Louis <br>Vuitton</span> <span>Symphony</span></h2>
         <div class="putar" data-nama="Louis Vuitton Symphony"></div>
-        <p class="sisi">Drag to turn</p>
         <div class="dunia__info">
           <p>Grapefruit, bergamot, ginger. Extrait de parfum, 100&nbsp;ml, from Les Extraits Collection.</p>
         </div>
         <div class="dunia__pesan">
-          <p class="harga"><span data-harga="symphony"></span> <small>example price</small></p>
+          <p class="harga"><span data-harga="symphony"></span></p>
           <a class="tombol" data-pesan="Louis Vuitton Symphony 100 ml" href="https://wa.me/">Order Symphony</a>
         </div>
       </div>
@@ -94,12 +93,11 @@ addEventListener('error', tanpaSkrip);
       <div class="dunia__teks">
         <h2 class="judul"><span>Kilian <br>Paris</span> <span>Angels’ <br>Share</span></h2>
         <div class="putar" data-nama="Kilian Paris Angels’ Share"></div>
-        <p class="sisi">Drag to turn</p>
         <div class="dunia__info">
           <p>Cognac, cinnamon, oak, tonka bean, sandalwood, praline, vanilla. Eau de parfum, 50&nbsp;ml.</p>
         </div>
         <div class="dunia__pesan">
-          <p class="harga"><span data-harga="angels-share"></span> <small>example price</small></p>
+          <p class="harga"><span data-harga="angels-share"></span></p>
           <a class="tombol" data-pesan="Kilian Paris Angels’ Share 50 ml" href="https://wa.me/">Order Angels’ Share</a>
         </div>
       </div>
@@ -113,12 +111,11 @@ addEventListener('error', tanpaSkrip);
       <div class="dunia__teks">
         <h2 class="judul"><span>Prada</span> <span>Paradigme</span></h2>
         <div class="putar" data-nama="Prada Paradigme"></div>
-        <p class="sisi">Drag to turn</p>
         <div class="dunia__info">
           <p>Calabrian bergamot, bourbon geranium, musk and ambery woods. Eau de parfum for men, 100&nbsp;ml.</p>
         </div>
         <div class="dunia__pesan">
-          <p class="harga"><span data-harga="paradigme"></span> <small>example price</small></p>
+          <p class="harga"><span data-harga="paradigme"></span></p>
           <a class="tombol" data-pesan="Prada Paradigme 100 ml" href="https://wa.me/">Order Paradigme</a>
         </div>
       </div>
@@ -132,12 +129,11 @@ addEventListener('error', tanpaSkrip);
       <div class="dunia__teks">
         <h2 class="judul"><span>Guerlain</span> <span>Amour <br>Céleste</span></h2>
         <div class="putar" data-nama="Guerlain Amour Céleste"></div>
-        <p class="sisi">Drag to turn</p>
         <div class="dunia__info">
           <p>Bergamot, orange, osmanthus, jasmine sambac, rose, ambergris, smoked tea. Eau de parfum, 125&nbsp;ml.</p>
         </div>
         <div class="dunia__pesan">
-          <p class="harga"><span data-harga="amour-celeste"></span> <small>example price</small></p>
+          <p class="harga"><span data-harga="amour-celeste"></span></p>
           <a class="tombol" data-pesan="Guerlain Amour Céleste 125 ml" href="https://wa.me/">Order Amour Céleste</a>
         </div>
       </div>
@@ -145,90 +141,123 @@ addEventListener('error', tanpaSkrip);
   </div>
 </div>
 
-  <section class="koleksi" id="collection" aria-labelledby="judul-koleksi">
+  <section class="koleksi" aria-label="The five bottles">
     <div class="koleksi__film" aria-hidden="true">
-      <video aria-hidden="true" data-slug="aventus" class="nyala" muted loop playsinline preload="none" poster="aset/film/aventus.webp" src="aset/film/aventus.mp4" width="720" height="900"></video>
-      <video aria-hidden="true" data-slug="symphony" muted loop playsinline preload="none" poster="aset/film/symphony.webp" src="aset/film/symphony.mp4" width="720" height="900"></video>
-      <video aria-hidden="true" data-slug="angels-share" muted loop playsinline preload="none" poster="aset/film/angels-share.webp" src="aset/film/angels-share.mp4" width="720" height="900"></video>
+      <img class="tanpa-skrip" src="aset/film/amour-celeste.webp" alt="" width="720" height="900" loading="lazy">
       <video aria-hidden="true" data-slug="paradigme" muted loop playsinline preload="none" poster="aset/film/paradigme.webp" src="aset/film/paradigme.mp4" width="720" height="900"></video>
-      <video aria-hidden="true" data-slug="amour-celeste" muted loop playsinline preload="none" poster="aset/film/amour-celeste.webp" src="aset/film/amour-celeste.mp4" width="720" height="900"></video>
+      <video aria-hidden="true" data-slug="angels-share" muted loop playsinline preload="none" poster="aset/film/angels-share.webp" src="aset/film/angels-share.mp4" width="720" height="900"></video>
+      <video aria-hidden="true" data-slug="symphony" muted loop playsinline preload="none" poster="aset/film/symphony.webp" src="aset/film/symphony.mp4" width="720" height="900"></video>
+      <video aria-hidden="true" data-slug="aventus" muted loop playsinline preload="none" poster="aset/film/aventus.webp" src="aset/film/aventus.mp4" width="720" height="900"></video>
     </div>
     <div class="koleksi__isi">
-      <h2 class="kepala-bagian lembut" id="judul-koleksi" data-muncul>The five bottles</h2>
-
-      <article class="parfum" data-slug="aventus">
-        <h3 class="kepala-bagian" data-muncul>Creed Aventus</h3>
-        <p data-muncul>Made for the 250th anniversary of the House of Creed. A clear bottle wrapped in a black leather-grain band, with a horse and rider on a silver plaque.</p>
-        <dl data-muncul>
-          <div><dt>Notes</dt><dd>Bergamot, blackcurrant, apple, pineapple; birch, patchouli, jasmine; musk, oakmoss, ambergris, vanilla</dd></div>
-          <div><dt>Details</dt><dd>Eau de parfum for men, 100&nbsp;ml, released 2010</dd></div>
-          <div><dt>Price</dt><dd><span data-harga="aventus"></span> (example)</dd></div>
-        </dl>
-        <p class="aksi" data-muncul><a class="tombol" data-pesan="Creed Aventus 100 ml" href="https://wa.me/">Order Aventus</a> <a class="tautan" href="#aventus">Turn the bottle</a></p>
-      </article>
-
-      <article class="parfum" data-slug="symphony">
-        <h3 class="kepala-bagian" data-muncul>Louis Vuitton Symphony</h3>
-        <p data-muncul>The first perfume bottle by architect Frank Gehry. He stretched Marc Newson’s round bottle upward and topped it with a crumpled metal flower.</p>
-        <dl data-muncul>
-          <div><dt>Notes</dt><dd>Grapefruit, bergamot, ginger</dd></div>
-          <div><dt>Perfumer</dt><dd>Jacques Cavallier Belletrud</dd></div>
-          <div><dt>Details</dt><dd>Extrait de parfum, Les Extraits Collection, 100&nbsp;ml, released October 2021</dd></div>
-          <div><dt>Price</dt><dd><span data-harga="symphony"></span> (example)</dd></div>
-        </dl>
-        <p class="aksi" data-muncul><a class="tombol" data-pesan="Louis Vuitton Symphony 100 ml" href="https://wa.me/">Order Symphony</a> <a class="tautan" href="#symphony">Turn the bottle</a></p>
-      </article>
-
-      <article class="parfum" data-slug="angels-share">
-        <h3 class="kepala-bagian" data-muncul>Kilian Paris Angels’ Share</h3>
-        <p data-muncul>Named after the cognac that evaporates from the barrel as it ages. The bottle is heavy cut glass and can be refilled.</p>
-        <dl data-muncul>
-          <div><dt>Notes</dt><dd>Cognac; cinnamon, oak, tonka bean; sandalwood, praline, vanilla</dd></div>
-          <div><dt>Perfumer</dt><dd>Benoist Lapouza</dd></div>
-          <div><dt>Details</dt><dd>Eau de parfum, The Liquors, 50&nbsp;ml, released 2020</dd></div>
-          <div><dt>Price</dt><dd><span data-harga="angels-share"></span> (example)</dd></div>
-        </dl>
-        <p class="aksi" data-muncul><a class="tombol" data-pesan="Kilian Paris Angels’ Share 50 ml" href="https://wa.me/">Order Angels’ Share</a> <a class="tautan" href="#angels-share">Turn the bottle</a></p>
-      </article>
-
-      <article class="parfum" data-slug="paradigme">
-        <h3 class="kepala-bagian" data-muncul>Prada Paradigme</h3>
-        <p data-muncul>Shaped like the Prada triangle standing on its tip. The triangle is raised on the front, the green lacquer darkens toward the base, and the Prada name is on top of the cap. Refillable.</p>
-        <dl data-muncul>
-          <div><dt>Notes</dt><dd>Calabrian bergamot, bourbon geranium, musk and ambery woods</dd></div>
-          <div><dt>Perfumers</dt><dd>Marie Salamagne, Bruno Jovanovic, Nicolas Bonneville</dd></div>
-          <div><dt>Details</dt><dd>Eau de parfum for men, 100&nbsp;ml, released 2025</dd></div>
-          <div><dt>Price</dt><dd><span data-harga="paradigme"></span> (example)</dd></div>
-        </dl>
-        <p class="aksi" data-muncul><a class="tombol" data-pesan="Prada Paradigme 100 ml" href="https://wa.me/">Order Paradigme</a> <a class="tautan" href="#paradigme">Turn the bottle</a></p>
-      </article>
-
+      <div class="tahan tahan--awal">
       <article class="parfum" data-slug="amour-celeste">
-        <h3 class="kepala-bagian" data-muncul>Guerlain Amour Céleste</h3>
-        <p data-muncul>Guerlain’s bee bottle for the Qixi Festival, which tells of two lovers who meet once a year across the Milky Way.</p>
-        <dl data-muncul>
-          <div><dt>Notes</dt><dd>Bergamot, orange; osmanthus, jasmine sambac, rose; ambergris, smoked tea</dd></div>
-          <div><dt>Perfumer</dt><dd>Delphine Jelk</dd></div>
-          <div><dt>Details</dt><dd>Eau de parfum, Exceptional Rendezvous, 125&nbsp;ml, released 2025</dd></div>
-          <div><dt>Price</dt><dd><span data-harga="amour-celeste"></span> (example)</dd></div>
+        <h2 class="parfum__nama"><span>Guerlain</span> <span>Amour Céleste</span></h2>
+        <dl class="aroma">
+          <div><dt>Top</dt><dd>bergamot</dd><dd>orange</dd></div>
+          <div><dt>Heart</dt><dd>osmanthus</dd><dd>jasmine sambac</dd><dd>rose</dd></div>
+          <div><dt>Base</dt><dd>ambergris</dd><dd>smoked tea</dd></div>
         </dl>
-        <p class="aksi" data-muncul><a class="tombol" data-pesan="Guerlain Amour Céleste 125 ml" href="https://wa.me/">Order Amour Céleste</a> <a class="tautan" href="#amour-celeste">Turn the bottle</a></p>
+        <div class="parfum__teks">
+          <p>Guerlain’s bee bottle for the Qixi Festival, which tells of two lovers who meet once a year across the Milky Way.</p>
+          <p class="parfum__rincian">Eau de parfum, Exceptional Rendezvous, 125&nbsp;ml, released 2025. Perfumer: Delphine Jelk.</p>
+          <div class="parfum__pesan">
+            <p class="harga"><span data-harga="amour-celeste"></span></p>
+            <a class="tombol" data-pesan="Guerlain Amour Céleste 125 ml" href="https://wa.me/">Order Amour Céleste</a>
+            <a class="tautan" href="#amour-celeste">Turn the bottle</a>
+          </div>
+        </div>
+        <img class="parfum__detail" src="aset/dekat/amour-celeste-detail.webp" alt="Gold bees and the engraved plate on the red glass of Amour Céleste" width="800" height="1000" loading="lazy">
       </article>
+      </div>
+      <article class="parfum parfum--satu" data-slug="paradigme">
+        <h2 class="parfum__nama" data-muncul><span>Prada</span> <span>Paradigme</span></h2>
+        <dl class="aroma" data-muncul>
+          <div><dt>Notes</dt><dd>Calabrian bergamot</dd><dd>bourbon geranium</dd><dd>musk and ambery woods</dd></div>
+        </dl>
+        <div class="parfum__teks" data-muncul>
+          <p>Shaped like the Prada triangle standing on its tip. The triangle is raised on the front, the green lacquer darkens toward the base, and the Prada name is on top of the cap. Refillable.</p>
+          <p class="parfum__rincian">Eau de parfum for men, 100&nbsp;ml, released 2025. Perfumers: Marie Salamagne, Bruno Jovanovic, Nicolas Bonneville.</p>
+          <div class="parfum__pesan">
+            <p class="harga"><span data-harga="paradigme"></span></p>
+            <a class="tombol" data-pesan="Prada Paradigme 100 ml" href="https://wa.me/">Order Paradigme</a>
+            <a class="tautan" href="#paradigme">Turn the bottle</a>
+          </div>
+        </div>
+        <img class="parfum__detail" data-muncul src="aset/dekat/paradigme-detail.webp" alt="The raised Prada triangle on the green glass of Paradigme" width="800" height="1000" loading="lazy">
+      </article>
+      <article class="parfum" data-slug="angels-share">
+        <h2 class="parfum__nama" data-muncul><span>Kilian Paris</span> <span>Angels’ Share</span></h2>
+        <dl class="aroma" data-muncul>
+          <div><dt>Top</dt><dd>cognac</dd></div>
+          <div><dt>Heart</dt><dd>cinnamon</dd><dd>oak</dd><dd>tonka bean</dd></div>
+          <div><dt>Base</dt><dd>sandalwood</dd><dd>praline</dd><dd>vanilla</dd></div>
+        </dl>
+        <div class="parfum__teks" data-muncul>
+          <p>Named after the cognac that evaporates from the barrel as it ages. The bottle is heavy cut glass and can be refilled.</p>
+          <p class="parfum__rincian">Eau de parfum, The Liquors, 50&nbsp;ml, released 2020. Perfumer: Benoist Lapouza.</p>
+          <div class="parfum__pesan">
+            <p class="harga"><span data-harga="angels-share"></span></p>
+            <a class="tombol" data-pesan="Kilian Paris Angels’ Share 50 ml" href="https://wa.me/">Order Angels’ Share</a>
+            <a class="tautan" href="#angels-share">Turn the bottle</a>
+          </div>
+        </div>
+        <img class="parfum__detail" data-muncul src="aset/dekat/angels-share-detail.webp" alt="The diamond label and slanted cut glass of Angels’ Share" width="800" height="1000" loading="lazy">
+      </article>
+      <article class="parfum parfum--satu" data-slug="symphony">
+        <h2 class="parfum__nama" data-muncul><span>Louis Vuitton</span> <span>Symphony</span></h2>
+        <dl class="aroma" data-muncul>
+          <div><dt>Notes</dt><dd>grapefruit</dd><dd>bergamot</dd><dd>ginger</dd></div>
+        </dl>
+        <div class="parfum__teks" data-muncul>
+          <p>The first perfume bottle by architect Frank Gehry. He stretched Marc Newson’s round bottle upward and topped it with a crumpled metal flower.</p>
+          <p class="parfum__rincian">Extrait de parfum, Les Extraits Collection, 100&nbsp;ml, released October 2021. Perfumer: Jacques Cavallier Belletrud.</p>
+          <div class="parfum__pesan">
+            <p class="harga"><span data-harga="symphony"></span></p>
+            <a class="tombol" data-pesan="Louis Vuitton Symphony 100 ml" href="https://wa.me/">Order Symphony</a>
+            <a class="tautan" href="#symphony">Turn the bottle</a>
+          </div>
+        </div>
+        <img class="parfum__detail" data-muncul src="aset/dekat/symphony-detail.webp" alt="The crumpled metal flower on top of Symphony" width="800" height="1000" loading="lazy">
+      </article>
+      <div class="tahan tahan--akhir">
+      <article class="parfum" data-slug="aventus">
+        <h2 class="parfum__nama" data-muncul><span>Creed</span> <span>Aventus</span></h2>
+        <dl class="aroma" data-muncul>
+          <div><dt>Top</dt><dd>bergamot</dd><dd>blackcurrant</dd><dd>apple</dd><dd>pineapple</dd></div>
+          <div><dt>Heart</dt><dd>birch</dd><dd>patchouli</dd><dd>jasmine</dd></div>
+          <div><dt>Base</dt><dd>musk</dd><dd>oakmoss</dd><dd>ambergris</dd><dd>vanilla</dd></div>
+        </dl>
+        <div class="parfum__teks" data-muncul>
+          <p>Made for the 250th anniversary of the House of Creed. A clear bottle wrapped in a black leather-grain band, with a horse and rider on a silver plaque.</p>
+          <p class="parfum__rincian">Eau de parfum for men, 100&nbsp;ml, released 2010.</p>
+          <div class="parfum__pesan">
+            <p class="harga"><span data-harga="aventus"></span></p>
+            <a class="tombol" data-pesan="Creed Aventus 100 ml" href="https://wa.me/">Order Aventus</a>
+            <a class="tautan" href="#aventus">Turn the bottle</a>
+          </div>
+        </div>
+        <img class="parfum__detail" data-muncul src="aset/dekat/aventus-detail.webp" alt="The silver plaque with a horse and rider on Aventus’s black band" width="800" height="1000" loading="lazy">
+      </article>
+      </div>
     </div>
   </section>
 
-  <section class="terbatas" id="limited" aria-labelledby="judul-terbatas">
+  <div class="ruang">
+  <span class="titik" id="limited"></span>
+  <section class="terbatas" aria-labelledby="judul-terbatas">
     <picture class="terbatas__dekat">
       <source media="(max-aspect-ratio: 4/5)" srcset="aset/dekat/amour-celeste-tegak.webp">
       <img src="aset/dekat/amour-celeste-lebar.webp" alt="Close-up of the gold bees, scalloped glass and paper flowers on Amour Céleste" width="2560" height="1600" loading="lazy">
     </picture>
-    <div class="terbatas__kartu" data-muncul>
+    <div class="terbatas__kartu">
       <h2 class="kartu__judul" id="judul-terbatas">Only 1,730 bottles</h2>
       <p>Every Amour Céleste bottle is numbered. The paper flowers, hearts, beads and ribbon are by Lucie Touré.</p>
       <img src="aset/dekat/amour-celeste-utuh.webp" alt="The whole Amour Céleste bottle" width="900" height="600" loading="lazy">
       <a class="tombol" data-pesan="Guerlain Amour Céleste 125 ml" href="https://wa.me/">Order Amour Céleste</a>
     </div>
   </section>
+  </div>
 
   <section class="tanya" id="questions" aria-labelledby="judul-tanya">
     <div class="tanya__foto"><img src="aset/dekat/angels-share.webp" alt="Angels’ Share turned to one side, with cinnamon sticks behind it" width="1290" height="1900" loading="lazy"></div>
@@ -245,11 +274,24 @@ addEventListener('error', tanpaSkrip);
     </div>
   </section>
 
-  <a class="ajakan" data-pesan="" href="https://wa.me/">
-    <span class="ajakan__kata">Order</span>
-    <span class="ajakan__ket">Tell us which perfume you want on WhatsApp. We’ll confirm stock and shipping cost.</span>
-    <svg class="ajakan__panah" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 38 10M14 8h26v26" fill="none" stroke="currentColor" stroke-width="6"/></svg>
-  </a>
+  <section class="rak" aria-labelledby="judul-rak">
+    <picture class="rak__foto">
+      <source media="(max-aspect-ratio: 4/5)" srcset="aset/bersama/lima-hp.webp" width="1080" height="1350">
+      <img src="aset/bersama/lima-laptop.webp" alt="All five bottles standing together on one dark shelf" width="2400" height="1350" loading="lazy">
+    </picture>
+    <div class="rak__kata">
+      <h2 class="rak__judul" id="judul-rak" data-muncul>Which one is yours?</h2>
+      <p data-muncul>Pick a bottle to order it on WhatsApp. We’ll confirm stock and shipping cost.</p>
+    </div>
+    <ul class="rak__daftar">
+      <li style="--redup:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAABCAQAAAAF6r9cAAAAIUlEQVR42mNkWMTwg0j4j4FywMLAQQRkxynDwjAKhhUAAKGXFgHirb9MAAAAAElFTkSuQmCC);--kiri:4.5;--kanan:19.2;--atas:41.3;--hp:10.7;--hp-kanan:33.6;--hp-atas:25.4;--hp-alas:44.3"><a data-pesan="Kilian Paris Angels’ Share 50 ml" href="https://wa.me/"><span data-muncul><span class="rak__nama">Angels’ Share</span> <span class="harga"><span data-harga="angels-share"></span></span></span></a></li>
+      <li style="--redup:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAABCAQAAAAF6r9cAAAAKElEQVR42mNk+M9AS/CL4QdW+BOHODr8R7KNjAwcFEB2BnaGUUBHAAAz1yIB4Y4BqwAAAABJRU5ErkJggg==);--kiri:22.6;--kanan:34.6;--atas:31.3;--hp:38.5;--hp-kanan:57.3;--hp-atas:18.0;--hp-alas:44.3"><a data-pesan="Creed Aventus 100 ml" href="https://wa.me/"><span data-muncul><span class="rak__nama">Aventus</span> <span class="harga"><span data-harga="aventus"></span></span></span></a></li>
+      <li style="--redup:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAABCAQAAAAF6r9cAAAAJ0lEQVR42mNk+M8wPMBvhh9Y4U8c4ujwL9k2szNwEA2xqWVkGMEAAIK7IgFst4QEAAAAAElFTkSuQmCC);--kiri:39.2;--kanan:52.2;--atas:19.1;--hp:62.5;--hp-kanan:85.9;--hp-atas:8.4;--hp-alas:44.3"><a data-pesan="Louis Vuitton Symphony 100 ml" href="https://wa.me/"><span data-muncul><span class="rak__nama">Symphony</span> <span class="harga"><span data-harga="symphony"></span></span></span></a></li>
+      <li style="--redup:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAABCAQAAAAF6r9cAAAAJUlEQVR42mNk+M8wCogFP/DCnwTkfwwqv7AycJAF2aE0M3XcAQA4ASEBBAPqVQAAAABJRU5ErkJggg==);--kiri:54.7;--kanan:80.7;--atas:26.1;--hp:13.8;--hp-kanan:56.8;--hp-atas:58.0;--hp-alas:89.6"><a data-pesan="Guerlain Amour Céleste 125 ml" href="https://wa.me/"><span data-muncul><span class="rak__nama">Amour Céleste</span> <span class="harga"><span data-harga="amour-celeste"></span></span></span></a></li>
+      <li style="--redup:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAABCAQAAAAF6r9cAAAAJUlEQVR42mNk+M8wCoYj+Mvwg+EHww+Gn1CaVPibLFvZGDhIgwB2pSHIZl33ywAAAABJRU5ErkJggg==);--kiri:81.8;--kanan:94.1;--atas:32.0;--hp:63.0;--hp-kanan:81.9;--hp-atas:62.5;--hp-alas:89.4"><a data-pesan="Prada Paradigme 100 ml" href="https://wa.me/"><span data-muncul><span class="rak__nama">Paradigme</span> <span class="harga"><span data-harga="paradigme"></span></span></span></a></li>
+    </ul>
+    <a class="tombol" data-pesan="" href="https://wa.me/">Ask us on WhatsApp</a>
+  </section>
 </main>
 
 <footer class="kaki">
