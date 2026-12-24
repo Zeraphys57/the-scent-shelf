@@ -96,10 +96,22 @@ function selesaiGanti(ke) {
   }
   kabut?.classList.remove('nyala');
   dasar = ke; atas = -1; maju = lajuMaju = 0;
-  if (dipegang && dipegang.d !== dunia[ke]) { dipegang.d.laju = 0; dipegang = null; layar.classList.remove('pegang'); } // yang dipegang sudah pergi
-  for (const d of dunia) d.gulir = 0;
+  for (const d of dunia) { d.gulir = 0; if (d !== dunia[ke]) hadapDepan(d); }
   botol?.lihat(ke);
   susunDunia();
+}
+// Botol yang ditinggalkan kembali menghadap depan. Hanya dipanggil selagi botolnya tidak terlihat.
+function hadapDepan(d) {
+  if (dipegang?.d === d) { dipegang = null; layar.classList.remove('pegang'); }
+  Object.assign(d, { sudut: 0, laju: 0, tuju: 0, luncur: null, tampak: 0 });
+}
+// Botol terakhir tetap tampil di panggung selama koleksi: kanvasnya masih berisi sudut lamanya.
+function hadapDepanTerakhir() {
+  const d = dunia[akhir];
+  if (dasar !== akhir || atas >= 0 || !(d.sudut || d.luncur || dipegang)) return;
+  hadapDepan(d);
+  botol?.sembunyikan(akhir);
+  minta();
 }
 function susunDunia() {
   dunia.forEach((d, i) => {
@@ -213,10 +225,11 @@ const mintaPintu = () => { pintu.bingkai ||= requestAnimationFrame(gambarPintu);
 function gambar(kini) {
   bingkai = 0;
   if (!W) return; // belum diukur; ukur() memanggil ini lagi
-  const lewat = scrollY >= panggung.offsetTop + panggung.offsetHeight - H; // panggungnya sudah tertutup koleksi
+  const ujung = panggung.offsetTop + panggung.offsetHeight, lewat = scrollY >= ujung - H; // panggungnya sudah tertutup koleksi
   layar.classList.toggle('lewat', lewat);
   if (lewat) {
     luar = true;
+    if (tegak.matches || scrollY >= ujung) hadapDepanTerakhir(); // di layar lebar film di atasnya bisa masih memudar: tunggu sampai panggungnya keluar layar
     if (buka !== 1) { buka = 1; lajuBuka = 0; sempitkan(); }
     return;
   }
@@ -456,6 +469,11 @@ for (const el of $$('[data-muncul]')) masuk.observe(el);
 
 /* ---------- koleksi: film mengikuti parfum yang sedang dibaca ---------- */
 const film = Object.fromEntries($$('.koleksi video').map((v) => [v.dataset.slug, v]));
+// Kalau film 720 x 900 harus dibesarkan untuk mengisi kolomnya, dipakai yang 1080 x 1350. HP dan penghemat data tetap yang ringan.
+// shortcut: dipilih sekali saat halaman dibuka; hitung lagi di ukur() kalau jendela yang dibesarkan belakangan jadi masalah.
+if (!matchMedia('(pointer: coarse)').matches && !navigator.connection?.saveData && Math.max(innerWidth * 5 / 12 / 720, innerHeight / 900) * devicePixelRatio > 1) {
+  for (const v of Object.values(film)) { v.poster = v.poster.replace('.webp', '-1080.webp'); v.src = v.src.replace('.mp4', '-1080.mp4'); }
+}
 // Di layar lebar film bertumpuk di satu kolom yang diam; di layar kecil tiap film duduk di atas teksnya.
 // Parfum pertama tidak punya film: kolomnya panggung itu sendiri.
 const susunFilm = () => { for (const [slug, v] of Object.entries(film)) (tegak.matches ? $(`.parfum[data-slug='${slug}']`) : kolomFilm).prepend(v); };
@@ -476,6 +494,7 @@ let dibaca = -1;
 function pilihFilm() {
   const n = Math.max(0, daftar.filter((el) => el.getBoundingClientRect().top < innerHeight * 0.46).length - 1);
   if (n === dibaca) return;
+  if (!n && aktif && !tegak.matches && getComputedStyle(aktif).opacity === '1') hadapDepanTerakhir(); // filmnya masih menutup botolnya
   // Melompat lewat tautan: film dan warna yang lama jangan memudar di atas yang baru.
   koleksi.classList.toggle('langsung', Math.abs(n - dibaca) > 1);
   dibaca = n;

@@ -58,6 +58,7 @@ export function buatPutar(dunia, letak, minta) {
   // HP bisa membuang isi kanvas saat halamannya di latar belakang, misalnya selagi WhatsApp terbuka: susun lagi dari awal.
   document.addEventListener('visibilitychange', () => { if (!document.hidden && susunan) { semua.forEach(kosongkan); api.ukur(...susunan); minta(); } });
   function kosongkan(d) { d.kanvas.width = d.tepi.width = 0; d.terakhir = ''; d.kanvas.style.visibility = 'hidden'; lepasAlir(d); lepasLatar(d); d.pilih = null; }
+  const sembunyikan = (d) => { d.kanvas.style.visibility = 'hidden'; d.terakhir = ''; d.pilih = null; }; // sampai sudut barunya terurai, yang tampil fotonya
   const info = (d) => letak[d.slug][format]?.putar;
   const alamat = (d, mutu, sudut) => new URL(`./aset/putar/${d.slug}-${format}-${mutu}-${sudut}.webp`, import.meta.url).href;
   const ambil = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.blob(); };
@@ -227,12 +228,14 @@ export function buatPutar(dunia, letak, minta) {
       isi();
     },
 
+    sembunyikan: (i) => sembunyikan(semua[i]),
+
     // Dunia yang sedang dilihat dimuat lebih dulu; yang lain berhenti sampai dilihat.
     lihat(i, dari = -1) {
       if (aktif === i && tetap === dari) return;
       aktif = i; tetap = dari;
       // Yang ditinggalkan berhenti di tengah putarannya: saat kembali, sampai sudut depannya terurai, yang tampil fotonya.
-      semua.forEach((d, j) => { if (j !== i) lepasTajam(d); if (j !== i && j !== dari) { d.kanvas.style.visibility = 'hidden'; d.terakhir = ''; } });
+      semua.forEach((d, j) => { if (j !== i) lepasTajam(d); if (j !== i && j !== dari) sembunyikan(d); });
       if (susunan) api.ukur(...susunan);
       if (dari < 0 && !HEMAT) { mintaLatar(i + 1); mintaLatar(i - 1); } // kalau gulirannya langsung lanjut
     },
@@ -304,7 +307,7 @@ export function buatPutar(dunia, letak, minta) {
 
       const siap = (s) => terurai.has(kunci(d, s));
       let a = cari(sudut, siap), b = a, z = 0, campur = 0;
-      if (a === null) return false;
+      if (a === null || (!d.terakhir && Math.abs(a - pos) * n > 15)) return false; // yang terurai masih sisa sudut lamanya: fotonya tetap tampil
       const dua = antara && lewat <= lompat && apit(siap), sendiri = antara && !dua && Math.abs(a - pos) <= 2;
       if (dua) { [a, b] = dua; z = campur = (pos - a) / (b - a); }
       else if (sendiri) { // baru satu yang siap, atau putarannya cepat: gambar itu saja yang digeser ke sudut ini
